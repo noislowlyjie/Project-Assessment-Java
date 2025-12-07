@@ -44,9 +44,6 @@ public class PhysicalProduct extends Product {
         this.size = size;
     }
 
-    // method overriding
-    // the child class has the same method as the parent
-    // if polymorphism happens, Java will use the child class method instead
     @Override
     public String toString() {
         return super.toString() +  " size: " + size +
@@ -70,16 +67,12 @@ public class PhysicalProduct extends Product {
             this.color = newColor;
         }
 
-
         System.out.println("Enter the new weight:");
         String newWeight = sc.nextLine();
         if (!newWeight.isEmpty()) {
             this.weight = Double.parseDouble(newWeight);
         }
     }
-
-
-
 
 
 }

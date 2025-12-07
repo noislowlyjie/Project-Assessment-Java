@@ -22,7 +22,6 @@ public abstract class Product implements CartItemInterface {
         return name;
     }
 
-    // setName has the potential to cause an IllegalArgumentException error
     public void setName(String name) throws IllegalArgumentException {
         if (name != null && !name.isEmpty()) {
             this.name = name;

@@ -41,7 +41,6 @@ public class Main {
             if (choice==5) {
                 addToCart();
             }
-            // choice 5 is quit
             if (choice == 6) {
                 break;
             }
@@ -62,7 +61,7 @@ public class Main {
 
             System.out.println("Enter your choice: ");
             choice = sc.nextInt();
-            sc.nextLine(); // clear the input buffer
+            sc.nextLine();
             if (choice >= 1 && choice <= 6) {
                 break;
             }
@@ -79,19 +78,19 @@ public class Main {
         String productName = sc.nextLine();
         System.out.println("Enter the price of the product");
         double price = sc.nextDouble();
-        sc.nextLine(); // clear the buffer
+        sc.nextLine();
         System.out.println("Enter the SKU of the product");
         String sku = sc.nextLine();
 
-        Product newProduct = null; // create a placeholder variable to stoe a rpoduct
+        Product newProduct = null;
 
-        // ask the user if they are adding a digital product or a physical product
+
         System.out.println("Enter 1 for a physical product, enter 2 for a digital product");
         int productType = sc.nextInt();
         sc.nextLine();
 
         if (productType==1) {
-            // Create a Physical Product
+
             System.out.println("Enter the color of the product");
             String color = sc.nextLine();
 
@@ -124,27 +123,25 @@ public class Main {
         for (int i = 0; i < productList.size(); ++i) {
             Product p = productList.get(i);
 
-            // print will not push the cursor to the next line
             System.out.print(i+". ");
-            // When we print out an object, it's toString method is called automatically
+
             System.out.println(p);
         }
         System.out.println();
     }
 
     private static void editProduct() {
-        // display all the products
+
         displayProducts();
 
         System.out.println("Select the product to edit");
-        // the user will select one to edit
+
         int productIndexToEdit = sc.nextInt();
         sc.nextLine();
-        // we display the edit portion for the product
+
         Product productToEdit = productList.get(productIndexToEdit);
 
         productToEdit.edit(sc);
-
 
     }
 
@@ -155,7 +152,6 @@ public class Main {
         int productToDeleteIndex = sc.nextInt();
         sc.nextLine();
 
-        // ensure that the index the user types in is within limits
         if (productToDeleteIndex >=0 && productToDeleteIndex < productList.size()) {
             productList.remove(productToDeleteIndex);
         }
